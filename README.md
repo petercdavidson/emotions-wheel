@@ -15,7 +15,7 @@ An interactive emotions wheel and daily check-in, for building a richer vocabula
 
 ## Features
 
-- A pop-up first: tired, hungry, thirsty, triggered? Meet these needs first, if possible. (A short countdown runs before you can continue.)
+- A pop-up first: tired, hungry, thirsty, triggered? Meet these needs first, if possible. (Hold the button down until it fills to continue.)
 - Tap a word on the wheel and the wheel turns to bring it to the right-hand side. Drag the outer edge to spin it.
 - If you tap an inner-ring word, the page suggests more specific words.
 - Fill-in-the-blank fields build the whole thought ("I'm feeling ___. This is connected to ___. My body needs ___." followed by what you'll do about it). The first three fill in automatically from the word you tap, with a Copy button.
