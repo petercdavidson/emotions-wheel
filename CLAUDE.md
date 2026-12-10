@@ -1,6 +1,7 @@
 # Emotions Wheel: notes for working on this project
 
-An interactive emotions wheel, hosted on GitHub Pages from the `main` branch. It's a plain
+An interactive emotions wheel at https://emotionswheel.fyi, hosted on GitHub Pages from the
+`main` branch (the `CNAME` file sets the domain; DNS is on Cloudflare). It's a plain
 static site with no build step and no dependencies. It is a personal practice tool for a
 skill learned in therapy: naming a feeling, knowing what it is asking for, and completing
 the whole thought.
@@ -103,6 +104,7 @@ js/wheel.js            wheel drawing, hit-testing by geometry, rotation, enlarge
 js/app.js              opening check, state, panel, search, whole thought, smooth transitions
 icons/                 site icons; make-icon.js draws the SVGs, and the PNGs are rendered from them
 manifest.webmanifest   "Add to Home Screen" name and icons
+CNAME                  the custom domain for GitHub Pages (emotionswheel.fyi)
 CHANGELOG.md           what changed in each version (the version is shown in the footer)
 ```
 

@@ -4,6 +4,9 @@ The version number is shown at the very bottom of the page, so it's easy to chec
 device has the latest site. Versions before v1.3 were numbered afterwards, by grouping the
 commit history.
 
+## v1.4
+- The site moves to its own address, emotionswheel.fyi. The old address forwards there.
+
 ## v1.3
 - The version number is shown at the bottom of the page.
 - A leftover `#...` at the end of the address (from old bookmarks) is removed on load.
