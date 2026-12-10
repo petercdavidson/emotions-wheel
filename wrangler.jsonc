@@ -1,0 +1,17 @@
+{
+  // Emotions Wheel is a plain static site, so the Worker has no code: Cloudflare
+  // serves the files in this folder as they are. .assetsignore lists the files
+  // that stay off the site.
+  "name": "emotions-wheel",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  },
+  "routes": [
+    { "pattern": "emotionswheel.fyi", "custom_domain": true },
+    // www only exists so the "www to root" redirect rule can run.
+    { "pattern": "www.emotionswheel.fyi", "custom_domain": true }
+  ],
+  // Every pushed branch other than main gets a preview address.
+  "previews": {}
+}

@@ -1,0 +1,16 @@
+# Files Cloudflare must not publish. Everything else in this folder is the site.
+.git
+.gitattributes
+.gitignore
+.nojekyll
+.assetsignore
+.claude
+wrangler.jsonc
+CLAUDE.md
+README.md
+CHANGELOG.md
+icons/make-icon.js
+node_modules
+screenshots
+test-results
+.wrangler

@@ -22,3 +22,6 @@ playwright-report/
 # Secrets, in case any are ever needed
 .env
 .env.*
+
+# Cloudflare's local working files
+.wrangler/

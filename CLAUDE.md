@@ -1,7 +1,11 @@
 # Emotions Wheel: notes for working on this project
 
-An interactive emotions wheel at https://emotionswheel.fyi, hosted on GitHub Pages from the
-`main` branch (the `CNAME` file sets the domain; DNS is on Cloudflare). It's a plain
+An interactive emotions wheel at https://emotionswheel.fyi, hosted on Cloudflare as a Worker
+named `emotions-wheel` that serves the files as they are (`wrangler.jsonc`; `.assetsignore` keeps
+notes like this one off the site). Cloudflare deploys every push to `main`, and every other pushed
+branch gets a preview at `https://<branch>-emotions-wheel.petercdavidson.workers.dev`. GitHub
+Pages still publishes `petercdavidson.github.io/emotions-wheel`, only so the script at the top of
+`index.html` can forward old bookmarks and home-screen icons to emotionswheel.fyi. It's a plain
 static site with no build step and no dependencies. It is a personal practice tool for a
 skill learned in therapy: naming a feeling, knowing what it is asking for, and completing
 the whole thought.
@@ -104,7 +108,8 @@ js/wheel.js            wheel drawing, hit-testing by geometry, rotation, enlarge
 js/app.js              opening check, state, panel, search, whole thought, smooth transitions
 icons/                 site icons; make-icon.js draws the SVGs, and the PNGs are rendered from them
 manifest.webmanifest   "Add to Home Screen" name and icons
-CNAME                  the custom domain for GitHub Pages (emotionswheel.fyi)
+wrangler.jsonc         Cloudflare settings: the Worker name and the emotionswheel.fyi domains
+.assetsignore          files Cloudflare must not publish (notes, changelog, config)
 CHANGELOG.md           what changed in each version (the version is shown in the footer)
 ```
 
@@ -113,12 +118,13 @@ CHANGELOG.md           what changed in each version (the version is shown in the
 1. Work on a separate branch, never directly on `main`.
 2. Test in a real browser (Playwright with a local `python3 -m http.server`), on both desktop
    and phone sizes, and check for console errors. Stop the server when done.
-3. Push the branch and give the owner a preview link pinned to the exact commit:
-   `https://raw.githack.com/petercdavidson/emotions-wheel/<commit-sha>/index.html`
+3. Push the branch and give the owner its preview link,
+   `https://<branch>-emotions-wheel.petercdavidson.workers.dev` (Cloudflare builds it about a
+   minute after the push).
 4. Before `main` is updated, bump the version at the bottom of `index.html` and add an
    entry to `CHANGELOG.md`: the second number for a normal round of changes (v1.3 to v1.4),
    the first number only when the owner asks.
-5. Update `main` (a fast-forward push) **only after the owner approves**. GitHub Pages
+5. Update `main` (a fast-forward push) **only after the owner approves**. Cloudflare
    publishes it within a minute or two.
 
 Small, descriptive commits are fine, with no pull requests needed. Keep test scripts and
