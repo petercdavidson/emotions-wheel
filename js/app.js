@@ -117,6 +117,33 @@
   let progress = 0;
   let frame = 0;
   let last = 0;
+
+  // A short buzz on the phone when the hold starts and when it's full. Android has
+  // navigator.vibrate. iPhones don't, but since iOS 18 clicking a hidden toggle switch
+  // plays the system's haptic tick; if that ever stops, nothing happens. Browsers only
+  // allow either right after a tap or key press, so a buzz that comes too late waits
+  // for the finger or key to lift.
+  const tick = document.createElement("label");
+  tick.hidden = true;
+  tick.setAttribute("aria-hidden", "true");
+  tick.innerHTML = '<input type="checkbox" switch tabindex="-1">';
+  document.body.appendChild(tick);
+  function buzz() {
+    if (navigator.vibrate) navigator.vibrate(20);
+    else tick.click();
+  }
+  function buzzSoon() {
+    if (navigator.userActivation && !navigator.userActivation.isActive) {
+      const later = () => {
+        removeEventListener("pointerup", later, true);
+        removeEventListener("keyup", later, true);
+        buzz();
+      };
+      addEventListener("pointerup", later, true);
+      addEventListener("keyup", later, true);
+    } else buzz();
+  }
+
   function step(now) {
     const dt = now - last;
     last = now;
@@ -125,6 +152,7 @@
     if (progress >= 1) {
       frame = 0;
       held = false;
+      buzzSoon();
       setTimeout(finishCheck, 150); // a beat to see it full
     } else if (held || progress > 0) {
       frame = requestAnimationFrame(step);
@@ -150,6 +178,7 @@
   go.addEventListener("pointerdown", (e) => {
     if (e.button !== 0) return;
     go.setPointerCapture(e.pointerId);
+    buzz();
     hold(true);
   });
   ["pointerup", "pointercancel", "lostpointercapture"].forEach((t) => go.addEventListener(t, () => hold(false)));
@@ -157,7 +186,9 @@
   go.addEventListener("keydown", (e) => {
     if (e.key !== " " && e.key !== "Enter") return;
     e.preventDefault();
-    if (!e.repeat) hold(true);
+    if (e.repeat) return;
+    buzz();
+    hold(true);
   });
   go.addEventListener("keyup", (e) => {
     if (e.key === " " || e.key === "Enter") hold(false);

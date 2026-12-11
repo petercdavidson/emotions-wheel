@@ -94,7 +94,9 @@ Don't add other storage without asking. Update the footer and README if this lis
   and newly shown blocks fade in. Everything respects `prefers-reduced-motion`.
 - **Opening check:** a pop-up with "Tired? Hungry? Thirsty? Triggered?" and a "Hold to
   continue" button that fills over 3 seconds while held (mouse, touch, or Space/Enter) and
-  drains if let go early. Tapping a condition plays a playful animation and shows a
+  drains if let go early. Phones buzz when the hold starts and when it's full
+  (`navigator.vibrate` on Android; on iPhone, iOS 18's haptic tick from clicking a hidden
+  toggle switch, which silently does nothing elsewhere). Tapping a condition plays a playful animation and shows a
   suggestion that fades out. This is not a selection, and nothing is recorded.
 - **Icon:** the black-and-white wheel with subdivisions that multiply toward the edge, drawn
   by `icons/make-icon.js`.
