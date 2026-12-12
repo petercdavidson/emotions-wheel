@@ -34,7 +34,7 @@
     });
   }
 
-  // ---------- First: basic needs (pop-up with a short countdown) ----------
+  // ---------- First: basic needs (pop-up with a hold-to-continue button) ----------
   $("#basics").innerHTML = BASICS.map(
     (b) => `<li><button type="button" class="basic" data-fx="${b.toLowerCase()}">
       <span class="basic-label">${
@@ -42,7 +42,7 @@
       }</span></button></li>`
   ).join("");
 
-  // Just for fun while the countdown runs. Nothing is selected or recorded.
+  // Just for fun. Nothing is selected or recorded.
   function spawn(btn, cls, text, style) {
     const s = document.createElement("span");
     s.className = `fx ${cls}`;
@@ -108,44 +108,114 @@
     suggest._t = setTimeout(() => ask.classList.add("fade"), ms);
   }
 
-  // The check, with a short countdown before Continue unlocks.
+  // The check. Continue has to be held down until it fills; letting go early drains it.
   const CHECK_KEY = "ew.checked";
-  let countdownTimer = null;
+  const HOLD_MS = 3000; // time to fill
+  const DRAIN_MS = 600; // time to empty from full when let go
+  const go = $("#gate-go");
+  let held = false;
+  let progress = 0;
+  let frame = 0;
+  let last = 0;
+
+  // A short buzz on the phone when the hold starts and when it's full. Android has
+  // navigator.vibrate. iPhones don't, but since iOS 18 clicking a hidden toggle switch
+  // plays the system's haptic tick; if that ever stops, nothing happens. Browsers only
+  // allow either right after a tap or key press, so a buzz that comes too late waits
+  // for the finger or key to lift.
+  const tick = document.createElement("label");
+  tick.hidden = true;
+  tick.setAttribute("aria-hidden", "true");
+  tick.innerHTML = '<input type="checkbox" switch tabindex="-1">';
+  document.body.appendChild(tick);
+  function buzz() {
+    if (navigator.vibrate) navigator.vibrate(20);
+    else tick.click();
+  }
+  function buzzSoon() {
+    if (navigator.userActivation && !navigator.userActivation.isActive) {
+      const later = () => {
+        removeEventListener("pointerup", later, true);
+        removeEventListener("keyup", later, true);
+        buzz();
+      };
+      addEventListener("pointerup", later, true);
+      addEventListener("keyup", later, true);
+    } else buzz();
+  }
+
+  function step(now) {
+    const dt = now - last;
+    last = now;
+    progress = held ? Math.min(1, progress + dt / HOLD_MS) : Math.max(0, progress - dt / DRAIN_MS);
+    go.style.setProperty("--p", progress);
+    if (progress >= 1) {
+      frame = 0;
+      held = false;
+      buzzSoon();
+      setTimeout(finishCheck, 150); // a beat to see it full
+    } else if (held || progress > 0) {
+      frame = requestAnimationFrame(step);
+    } else {
+      frame = 0;
+    }
+  }
+  function hold(on) {
+    if (progress >= 1) return;
+    held = on;
+    if (!frame) {
+      last = performance.now();
+      frame = requestAnimationFrame(step);
+    }
+  }
+  function resetHold() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    held = false;
+    progress = 0;
+    go.style.setProperty("--p", 0);
+  }
+  go.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    go.setPointerCapture(e.pointerId);
+    buzz();
+    hold(true);
+  });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach((t) => go.addEventListener(t, () => hold(false)));
+  go.addEventListener("contextmenu", (e) => e.preventDefault()); // a long press shouldn't open a menu
+  go.addEventListener("keydown", (e) => {
+    if (e.key !== " " && e.key !== "Enter") return;
+    e.preventDefault();
+    if (e.repeat) return;
+    buzz();
+    hold(true);
+  });
+  go.addEventListener("keyup", (e) => {
+    if (e.key === " " || e.key === "Enter") hold(false);
+  });
+  go.addEventListener("blur", () => hold(false));
+
   function openCheck() {
-    const go = $("#gate-go");
     const ask = $("#gate-ask");
-    clearTimeout(countdownTimer);
+    resetHold();
     clearTimeout(suggest._t);
     ask.className = "gate-ask";
     ask.textContent = "These needs have to be met first, if possible.";
     document.documentElement.classList.remove("checked");
     $("#gate").hidden = false;
     $(".page").inert = true;
-    go.disabled = true;
-    let n = 5;
-    const tick = () => {
-      if (n > 0) {
-        go.textContent = `Continue in ${n}…`;
-        n--;
-        countdownTimer = setTimeout(tick, 1000);
-      } else {
-        go.textContent = "Continue";
-        go.disabled = false;
-      }
-    };
-    tick();
   }
   function closeCheck() {
-    clearTimeout(countdownTimer);
+    resetHold();
     $("#gate").hidden = true;
     $(".page").inert = false;
   }
-  $("#gate-go").addEventListener("click", () => {
+  function finishCheck() {
     closeCheck();
     try {
       localStorage.setItem(CHECK_KEY, String(Date.now())); // skip it for the next 15 minutes
     } catch {}
-  });
+  }
   $("#show-check").addEventListener("click", openCheck);
   if (document.documentElement.classList.contains("checked")) closeCheck();
   else openCheck();

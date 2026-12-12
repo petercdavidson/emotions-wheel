@@ -12,6 +12,10 @@
     // www only exists so the "www to root" redirect rule can run.
     { "pattern": "www.emotionswheel.fyi", "custom_domain": true }
   ],
-  // Every pushed branch other than main gets a preview address.
+  // Every pushed branch other than main gets a preview address. With a custom domain,
+  // Wrangler turns preview addresses off unless preview_urls says otherwise.
+  // workers_dev stays off, so the live site is only at emotionswheel.fyi.
+  "workers_dev": false,
+  "preview_urls": true,
   "previews": {}
 }
