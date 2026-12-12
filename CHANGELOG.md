@@ -4,6 +4,11 @@ The version number is shown at the very bottom of the page, so it's easy to chec
 device has the latest site. Versions before v1.3 were numbered afterwards, by grouping the
 commit history.
 
+## v1.7
+- The opening check's countdown is replaced by a "Hold to continue" button: hold it down
+  for 1.5 seconds until it fills. Letting go early drains it. Phones buzz when the hold starts
+  and when it's full.
+
 ## v1.6
 - The old address (petercdavidson.github.io/emotions-wheel) forwards to emotionswheel.fyi only
   when emotionswheel.fyi can be reached. On networks that block it, the old address shows the

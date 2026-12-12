@@ -93,7 +93,7 @@ Don't add other storage without asking. Update the footer and README if this lis
 - **Motion:** layout changes glide (about 0.28 seconds, see `beforeChange()` in `js/app.js`),
   and newly shown blocks fade in. Everything respects `prefers-reduced-motion`.
 - **Opening check:** a pop-up with "Tired? Hungry? Thirsty? Triggered?" and a "Hold to
-  continue" button that fills over 3 seconds while held (mouse, touch, or Space/Enter) and
+  continue" button that fills over 1.5 seconds while held (mouse, touch, or Space/Enter) and
   drains if let go early. Phones buzz when the hold starts and when it's full
   (`navigator.vibrate` on Android; on iPhone, iOS 18's haptic tick from clicking a hidden
   toggle switch, which silently does nothing elsewhere). Tapping a condition plays a playful animation and shows a

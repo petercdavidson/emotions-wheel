@@ -110,7 +110,7 @@
 
   // The check. Continue has to be held down until it fills; letting go early drains it.
   const CHECK_KEY = "ew.checked";
-  const HOLD_MS = 3000; // time to fill
+  const HOLD_MS = 1500; // time to fill
   const DRAIN_MS = 600; // time to empty from full when let go
   const go = $("#gate-go");
   let held = false;
