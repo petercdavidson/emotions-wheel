@@ -3,8 +3,18 @@
 <head>
   <meta charset="utf-8">
   <script>
-    // The site used to live on GitHub Pages. Send old bookmarks and home-screen icons there to the real address.
-    if (location.hostname === "petercdavidson.github.io") location.replace("https://emotionswheel.fyi/" + location.search);
+    // The site used to live on GitHub Pages. Send old bookmarks and home-screen icons to the real address,
+    // but only if it can be reached: on networks that block emotionswheel.fyi, stay here instead.
+    if (location.hostname === "petercdavidson.github.io") (function () {
+      var root = document.documentElement, done = false;
+      root.style.visibility = "hidden";
+      function stay() { if (!done) { done = true; root.style.visibility = ""; } }
+      var probe = new Image();
+      probe.onload = function () { if (!done) { done = true; location.replace("https://emotionswheel.fyi/" + location.search); } };
+      probe.onerror = stay;
+      setTimeout(stay, 3000);
+      probe.src = "https://emotionswheel.fyi/icons/favicon-32.png?" + Date.now();
+    })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Emotions Wheel</title>
@@ -89,7 +99,7 @@
       </div>
       <p>Nothing you type here is saved or sent anywhere. Closing or reloading the page clears it.</p>
       <p>Not a crisis tool. In a crisis in the US, call or text 988.</p>
-      <p class="version">v1.5</p>
+      <p class="version">v1.6</p>
     </footer>
   </div>
 

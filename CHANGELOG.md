@@ -4,6 +4,11 @@ The version number is shown at the very bottom of the page, so it's easy to chec
 device has the latest site. Versions before v1.3 were numbered afterwards, by grouping the
 commit history.
 
+## v1.6
+- The old address (petercdavidson.github.io/emotions-wheel) forwards to emotionswheel.fyi only
+  when emotionswheel.fyi can be reached. On networks that block it, the old address shows the
+  site instead.
+
 ## v1.5
 - The site is now served by Cloudflare instead of GitHub Pages. Nothing on the page changes,
   and remembered settings (dark mode, Olympian Mode) are kept.
